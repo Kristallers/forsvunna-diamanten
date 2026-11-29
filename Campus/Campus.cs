@@ -43,17 +43,6 @@ public class Campus
         return connectedCampuses;
     }
 
-    public Campus ChooseDestination(int choice)
-    {
-        if (choice < 1 || choice > connectedCampuses.Count)
-        {
-            Console.WriteLine($"Välj en siffra mellan 1 och {connectedCampuses.Count}");
-            return null;
-        }
-
-        return connectedCampuses[choice - 1];
-    }
-
     public bool CanEnter(Player player)
     {
         return accessRule.CanEnter(player);
@@ -64,6 +53,12 @@ public class Campus
         if (nextCampus.CanEnter(player))
         {
             player.MoveTo(nextCampus);
+
+            if (player.CanGraduate())
+            {
+                return;
+
+            }
             selector.SelectEvent(player);
         }
         else
@@ -71,19 +66,6 @@ public class Campus
             Console.WriteLine("Du har inte nyckeln som krävs, du förflyttar dig därför inte på spelplanen.");
         }
 
-    }
-
-    public bool IsConnectedTo(Campus nextCampus)
-    {
-        for (int i = 0; i < connectedCampuses?.Count; i++)
-        {
-            if (connectedCampuses[i] == nextCampus)
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 
 }

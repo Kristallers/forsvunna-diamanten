@@ -12,9 +12,11 @@ public class Game
     public void Play(GameRules gameRules)
     {
         gameRules.WriteGameRules();
-        while (!player.HasWon())
+        while (!player.CanGraduate())
         {
             turn.Execute();
         }
+
+        player.HasWon();
     }
 }

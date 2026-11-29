@@ -7,7 +7,7 @@ class Program
                 Quiz quiz = new Quiz();
                 Random random = new Random();
 
-                List<Event> cardEvents = new List<Event> //eventuellt dubbelkolla så checken för om du har kampuskort gäller för båda listor????
+                List<Event> cardEvents = new List<Event>
         {
             new CardEvent("Blåsenhus"),
             new CardEvent("Ångströms"),
@@ -63,7 +63,7 @@ class Program
                 IChoice nationChoice = new NationChoice(cardEvents, player);
                 IChoice quizChoice = new QuizChoice(quiz, random, player, answerEvaluator);
 
-                Turn turn = new Turn(player, board, quizChoice, nationChoice, controller);
+                Turn turn = new Turn(player, board, quizChoice, nationChoice, controller, answerEvaluator);
                 Game game = new Game(player, turn);
 
                 game.Play(gameRules);

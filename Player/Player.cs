@@ -19,7 +19,7 @@ public class Player
       if (hp > 180)
       {
          Console.WriteLine("Du har tillräckligt HP för att vinna!");
-         Console.WriteLine("Hitta examen och återvänd till startcampuset för att vinna spelet.");
+         Console.WriteLine("Du måste ha hittat examen och återvända till Ekonomikum för att vinna spelet.");
          Console.ReadLine();
          Console.Clear();
       }
@@ -59,11 +59,11 @@ public class Player
 
       if (hasExam)
       {
-         Console.WriteLine("Du har examen!");
+         Console.WriteLine("Du har hittat examen!");
       }
       else
       {
-         Console.WriteLine("Du har inte examen än.");
+         Console.WriteLine("Du har inte hittat examen än.");
       }
    }
    public void MoveTo(Campus campus)

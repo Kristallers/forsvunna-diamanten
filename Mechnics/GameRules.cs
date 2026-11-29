@@ -14,7 +14,7 @@ public class GameRules
 
         Console.WriteLine("Vägen dit är dock inte helt enkel... du kan bland annat stöta på lärare som kan underkänna dig och göra så att du tappar hp. Dessutom behöver du hitta campuskort för att ta dig in på Blåsenhus, BMC och Ångströms. Du behöver inte campuskort för att komma in på Engelska parken eller Ekonomikum.");
         Console.WriteLine();
-        Console.WriteLine("När du har tagit dig in på ett campus så kommer ett slumpmässigt event att inträffa. Därefter kommer du behöva ta ett strategiskt beslut... väljer du att skriva en tenta eller gå på nation?");
+        Console.WriteLine("När du har tagit dig in på ett campus så kommer ett slumpmässigt event att inträffa. Ett av eventen som kan ske är att examen hittas. Det innebär att examen kan hittas på vilket campus som helst, men den kan bara hittas en gång! Förutom att slumpmässiga event inträffar så kommer du också att behöva ta strategiska beslut... väljer du att skriva en tenta eller gå på nation?");
         Console.ReadLine();
         Console.Clear();
 

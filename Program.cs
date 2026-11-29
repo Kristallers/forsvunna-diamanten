@@ -62,11 +62,11 @@ class Program
                 AnswerEvaluator answerEvaluator = new AnswerEvaluator(controller, player, quiz);
                 IChoice nationChoice = new NationChoice(cardEvents, player);
                 IChoice quizChoice = new QuizChoice(quiz, random, player, answerEvaluator);
-                
-                Turn turn = new Turn(player, board, quizIndex, events, quiz, nationChoice, quizChoice, answerEvaluator);
-                Game game = new Game(events, board, player, turn);
 
-               
+                Turn turn = new Turn(player, board, quizIndex, events, quiz, nationChoice, quizChoice, answerEvaluator);
+                Game game = new Game(player, board, events, turn);
+
+
 
 
                 game.Play(gameRules);

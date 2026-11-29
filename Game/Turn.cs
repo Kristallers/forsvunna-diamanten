@@ -1,13 +1,16 @@
 public class Turn
 {
-    Player player;
-    Board board;
-    Quiz quiz;
-    Random quizindex;
-    InputController inputController = new InputController();
-    List<Event> eventList;
+    private Player player;
+    private Board board;
+    private Quiz quiz;
+    private Random quizindex;
+    private InputController inputController = new InputController();
+    private List<Event> eventList;
+    private IChoice nationChoice;
+    private AnswerEvaluator answerEvaluator;
+    private IChoice quizChoice;
 
-    public Turn(Player player, Board board, Random quizindex, List<Event> events)
+    public Turn(Player player, Board board, Random quizindex, List<Event> events, Quiz quiz, IChoice nationChoice, IChoice quizChoice, AnswerEvaluator answerEvaluator)
     {
         if (player == null)
         {
@@ -19,8 +22,10 @@ public class Turn
         this.player = player;
         this.board = board;
         this.eventList = events;
-
-        quiz = new Quiz();
+        this.quiz = quiz;
+        this.nationChoice = nationChoice;
+        this.quizChoice = quizChoice;
+        this.answerEvaluator = answerEvaluator;
     }
     public void Execute()
     {
@@ -42,9 +47,6 @@ public class Turn
         }
         else if (choice == 2)
         {
-            IChoice nationChoice = new NationChoice(eventList, player);
-            AnswerEvaluator answerEvaluator = new AnswerEvaluator(inputController, player, quiz);
-            IChoice quizChoice = new QuizChoice(quiz, quizindex, player, answerEvaluator);
             answerEvaluator.EvaluateChoiceOption(nationChoice, quizChoice);
         }
     }

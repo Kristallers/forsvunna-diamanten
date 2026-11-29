@@ -31,6 +31,11 @@ public class Turn
         Campus destination = player.ChooseDestination();
         board.MovePlayer(destination);
 
+        if (player.HasWon())
+        {
+            return;
+        }
+
         int choice = controller.CheckChoiceInput();
         if (choice == 1)
         {

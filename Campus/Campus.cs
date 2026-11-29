@@ -29,7 +29,7 @@ public class Campus
     {
         for (int i = 0; i < connectedCampuses?.Count; i++)
         {
-            Console.WriteLine($"{i + 1}. {connectedCampuses[i].ShowName()}");
+            Console.WriteLine($"{i + 1}. {connectedCampuses[i].name}");
         }
     }
 
@@ -53,14 +53,10 @@ public class Campus
 
         return connectedCampuses[choice - 1];
     }
-    public bool CanEnter(Player player)
-    {
-        return accessRule.CanEnter(player);
-    }
 
     public void EnterCampus(Campus nextCampus, Player player)
     {
-        if (nextCampus.CanEnter(player))
+        if (accessRule.CanEnter(player))
         {
             player.MoveTo(nextCampus);
             selector.SelectEvent(player);

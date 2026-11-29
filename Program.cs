@@ -57,14 +57,17 @@ class Program
                 Board board = new Board(campusesForGame, player);
                 GameRules gameRules = new GameRules();
                 Random quizIndex = new Random();
-                Turn turn = new Turn(player, board, quizIndex, events);
-                Game game = new Game(player, board, events, turn);
 
                 InputController controller = new InputController();
                 AnswerEvaluator answerEvaluator = new AnswerEvaluator(controller, player, quiz);
-
                 IChoice nationChoice = new NationChoice(cardEvents, player);
                 IChoice quizChoice = new QuizChoice(quiz, random, player, answerEvaluator);
+                
+                Turn turn = new Turn(player, board, quizIndex, events, quiz, nationChoice, quizChoice, answerEvaluator);
+                Game game = new Game(events, board, player, turn);
+
+               
+
 
                 game.Play(gameRules);
 

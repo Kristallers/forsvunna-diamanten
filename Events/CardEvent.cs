@@ -11,7 +11,7 @@ public class CardEvent : Event
     {
         if (player.HasCard(cardName))
         {
-            Console.WriteLine($"Du hittade {cardName}, men du har redan det :(, bättre lycka nästa gång!)");
+            Console.WriteLine($"Du hittade kortet till {cardName}, men du har redan det.");
             return;
         }
 

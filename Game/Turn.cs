@@ -41,13 +41,11 @@ public class Turn
         int choice = inputController.CheckChoiceInput();
         if (choice == 1)
         {
-            quiz.ShowQuestion(quizindex);
-            AnswerEvaluator answerEvaluator = new AnswerEvaluator(inputController, player, quiz);
-            answerEvaluator.EvaluateQuizAnswer();
+            quizChoice.ActionOfChoice();
         }
         else if (choice == 2)
         {
-            answerEvaluator.EvaluateChoiceOption(nationChoice, quizChoice);
+            nationChoice.ActionOfChoice();
         }
     }
 }

@@ -20,6 +20,8 @@ public class Player
       {
          Console.WriteLine("Du har tillräckligt HP för att vinna!");
          Console.WriteLine("Hitta examen och återvänd till startcampuset för att vinna spelet.");
+         Console.ReadLine();
+         Console.Clear();
       }
       Console.WriteLine($"Du har nu {hp} hp");
       return hp;
@@ -80,7 +82,7 @@ public class Player
          Console.WriteLine("Du hittade den försvunna examen!");
          Console.WriteLine($"Du samlade {hp} HP.");
          Console.WriteLine($"Du har återvänt till {startCampus.ShowName()}.");
-         Console.WriteLine("DU HAR TAGIT DIN EXAMEN!");
+         Console.WriteLine("DU HAR TAGIT DIN EXAMEN, STORT GRATTIS!");
          Console.WriteLine("================================");
          return true;
       }

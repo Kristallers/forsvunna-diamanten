@@ -67,7 +67,7 @@ public class Campus
         }
         else
         {
-            Console.WriteLine("Du har inte nyckeln som krävs, välj ett annat campus");
+            Console.WriteLine("Du har inte nyckeln som krävs, du förflyttar dig därför inte på spelplanen.");
         }
 
     }

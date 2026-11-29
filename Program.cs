@@ -35,7 +35,6 @@ class Program
                 Campus ångströms = new Campus("Ångströms", new CardAccessRule("Ångströms"), selector);
 
 
-
                 List<Campus> ekoConnections = new List<Campus> { engelskaParken };
                 ekonomikum.SetConnectedCampuses(ekoConnections);
 

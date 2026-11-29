@@ -6,7 +6,7 @@ public class Game
     private List<Event> events;
     private Turn turn;
 
-    public Game(List<Event> events, Board board, Player player, Turn turn)
+    public Game(Player player, Board board, List<Event> events, Turn turn)
     {
         this.events = events;
         this.board = board;

@@ -132,14 +132,10 @@ public class Player
          position.PrintConnectedCampuses();
       }
    }
-   public Campus ChooseDestination(int choice)
-   {
-      return position.ChooseDestination(choice);
-   }
 
-   public bool IsConnectedTo(Campus nextCampus)
+   public bool CanGraduate()
    {
-      return position.IsConnectedTo(nextCampus);
+      return hp >= 180 && hasExam && position == startCampus;
    }
 
 }

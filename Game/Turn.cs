@@ -5,8 +5,9 @@ public class Turn
     private IChoice quizChoice;
     private IChoice nationChoice;
     private InputController controller;
+    private AnswerEvaluator answerEvaluator;
 
-    public Turn(Player player, Board board, IChoice quizChoice, IChoice nationChoice, InputController controller)
+    public Turn(Player player, Board board, IChoice quizChoice, IChoice nationChoice, InputController controller, AnswerEvaluator answerEvaluator)
     {
         if (player == null)
         {
@@ -18,6 +19,7 @@ public class Turn
         this.quizChoice = quizChoice;
         this.nationChoice = nationChoice;
         this.controller = controller;
+        this.answerEvaluator = answerEvaluator;
     }
 
     public void Execute()
@@ -31,19 +33,11 @@ public class Turn
         Campus destination = player.ChooseDestination();
         board.MovePlayer(destination);
 
-        if (player.HasWon())
+        if (player.CanGraduate())
         {
             return;
         }
 
-        int choice = controller.CheckChoiceInput();
-        if (choice == 1)
-        {
-            quizChoice.ActionOfChoice();
-        }
-        else if (choice == 2)
-        {
-            nationChoice.ActionOfChoice();
-        }
+        answerEvaluator.EvaluateChoiceOption(nationChoice, quizChoice);
     }
 }

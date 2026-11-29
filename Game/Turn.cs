@@ -2,31 +2,24 @@ public class Turn
 {
     private Player player;
     private Board board;
-    private Quiz quiz;
-    private Random quizindex;
-    private InputController inputController = new InputController();
-    private List<Event> eventList;
-    private IChoice nationChoice;
-    private AnswerEvaluator answerEvaluator;
     private IChoice quizChoice;
+    private IChoice nationChoice;
+    private InputController controller;
 
-    public Turn(Player player, Board board, Random quizindex, List<Event> events, Quiz quiz, IChoice nationChoice, IChoice quizChoice, AnswerEvaluator answerEvaluator)
+    public Turn(Player player, Board board, IChoice quizChoice, IChoice nationChoice, InputController controller)
     {
         if (player == null)
         {
             throw new ArgumentNullException(nameof(player));
         }
 
-        this.quizindex = quizindex;
-
         this.player = player;
         this.board = board;
-        this.eventList = events;
-        this.quiz = quiz;
-        this.nationChoice = nationChoice;
         this.quizChoice = quizChoice;
-        this.answerEvaluator = answerEvaluator;
+        this.nationChoice = nationChoice;
+        this.controller = controller;
     }
+
     public void Execute()
     {
         Console.WriteLine($"NY TUR!");
@@ -38,7 +31,7 @@ public class Turn
         Campus destination = player.ChooseDestination();
         board.MovePlayer(destination);
 
-        int choice = inputController.CheckChoiceInput();
+        int choice = controller.CheckChoiceInput();
         if (choice == 1)
         {
             quizChoice.ActionOfChoice();

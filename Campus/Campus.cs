@@ -1,6 +1,6 @@
 // FALL #1
 // VAD: Subtypspolymorfism och beroendeinjektion.
-// HUR: Campus tar emot ett objekt som implementerar ICampusAccessRule. Två olika implementationer avgör om spelaren får komma in.
+// HUR: Campus tar emot ett objekt som implementerar ICampusAccessRule. Två olika implementationer avgör om spelaren får komma in i metoden EnterCampus nedan.
 // VARFÖR: Vi kan lägga till nya tillträdesregler utan att behöva ändra klassen Campus.
 
 public class Campus
@@ -54,9 +54,14 @@ public class Campus
         return connectedCampuses[choice - 1];
     }
 
+    public bool CanEnter(Player player)
+    {
+        return accessRule.CanEnter(player);
+    }
+
     public void EnterCampus(Campus nextCampus, Player player)
     {
-        if (accessRule.CanEnter(player))
+        if (nextCampus.CanEnter(player))
         {
             player.MoveTo(nextCampus);
             selector.SelectEvent(player);

@@ -4,7 +4,6 @@ class Program
 {
         static void Main(string[] args)
         {
-                Game game = new Game();
                 Quiz quiz = new Quiz();
                 Random random = new Random();
 
@@ -35,7 +34,7 @@ class Program
                 Campus bmc = new Campus("BMC", new CardAccessRule("BMC"), selector);
                 Campus ångströms = new Campus("Ångströms", new CardAccessRule("Ångströms"), selector);
 
-                Player player = new Player(ekonomikum);
+
 
                 List<Campus> ekoConnections = new List<Campus> { engelskaParken };
                 ekonomikum.SetConnectedCampuses(ekoConnections);
@@ -52,13 +51,22 @@ class Program
                 List<Campus> ånganConnections = new List<Campus> { blåsenhus, bmc };
                 ångströms.SetConnectedCampuses(ånganConnections);
 
+                List<Campus> campusesForGame = new List<Campus> { ekonomikum, engelskaParken, blåsenhus, bmc, ångströms };
+
+
+                Player player = new Player(ekonomikum);
+                Board board = new Board(campusesForGame, player);
+                GameRules gameRules = new GameRules();
+                Random quizIndex = new Random();
+                Turn turn = new Turn(player, board, quizIndex, events);
+                Game game = new Game(player, board, events, turn);
+
                 InputController controller = new InputController();
                 AnswerEvaluator answerEvaluator = new AnswerEvaluator(controller, player, quiz);
 
                 IChoice nationChoice = new NationChoice(cardEvents, player);
                 IChoice quizChoice = new QuizChoice(quiz, random, player, answerEvaluator);
 
-                GameRules gameRules = new GameRules();
                 game.Play(gameRules);
 
 

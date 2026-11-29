@@ -67,6 +67,5 @@ class Program
                 Game game = new Game(player, turn);
 
                 game.Play(gameRules);
-
         }
 }

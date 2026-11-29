@@ -30,7 +30,7 @@ public class InputController
         do
         {
             Console.WriteLine("Vad vill du göra?");
-            Console.WriteLine("Alternativ 1: Ta ett quiz och få chansen att vinna hp!");
+            Console.WriteLine("Alternativ 1: Gör en tenta och få chansen att vinna hp!");
             Console.WriteLine("Alternativ 2: Gå på nation och få chansen att hitta någons borttappade nationskort!");
             Console.WriteLine("Välj nu alternativ '1' eller '2': ");
             int.TryParse(Console.ReadLine(), out playerChoice);

@@ -34,6 +34,7 @@ public class InputController
             Console.WriteLine("Alternativ 2: Gå på nation och få chansen att hitta någons borttappade nationskort!");
             Console.WriteLine("Välj nu alternativ '1' eller '2': ");
             int.TryParse(Console.ReadLine(), out playerChoice);
+            Console.Clear();
 
             if (playerChoice < 1 || playerChoice > 2)
             {

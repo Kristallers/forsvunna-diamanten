@@ -8,6 +8,8 @@ public abstract class Event
     public void Announce()
     {
         Console.WriteLine("Nu sker ett event!");
+        Console.ReadLine();
+        Console.Clear();
     }
 
     public virtual void Trigger(Player player)

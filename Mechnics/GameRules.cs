@@ -12,7 +12,7 @@ public class GameRules
         Console.ReadLine();
         Console.Clear();
 
-        Console.WriteLine("Vägen dit är dock inte helt enkel... du kan bland annat stöta på lärare som kan underkänna dig och göra så att du tappar hp. Dessutom behöver du hitta campuskort för att ta dig in på Blåsenhus, BMC och Engelska parken.");
+        Console.WriteLine("Vägen dit är dock inte helt enkel... du kan bland annat stöta på lärare som kan underkänna dig och göra så att du tappar hp. Dessutom behöver du hitta campuskort för att ta dig in på Blåsenhus, BMC och Ångströms. Du behöver inte campuskort för att komma in på Engelska parken eller Ekonomikum.");
         Console.WriteLine();
         Console.WriteLine("Under spelets gång kommer dels slumpmässiga händelser att inträffa, men du kommer också att behöva ta strategiska beslut.");
         Console.ReadLine();

@@ -86,6 +86,8 @@ public class Player
       }
       else if (hp < 180)
       {
+         Console.ReadLine();
+         Console.Clear();
          Console.WriteLine("Du har inte tillräckligt med HP för att vinna spelet.");
          Console.WriteLine("HP som behövs: 180, du har: " + hp);
          Console.WriteLine($"Du behöver samla {180 - hp} HP för att kunna ta examen.");
